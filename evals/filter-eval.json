@@ -1,0 +1,142 @@
+[
+  {
+    "id": "nl-01",
+    "type": "nl",
+    "query": "Quiet cozy cafe with sofa seating, fast wifi and outlets for studying",
+    "expect": { "noise_max": 2, "wifi_min": 4, "outlets": true, "vibe": ["cozy", "quiet"], "seating": ["sofa"] },
+    "maxWarnings": 0
+  },
+  {
+    "id": "nl-02",
+    "type": "nl",
+    "query": "Minimal workspace with reliable wifi and power plugs",
+    "expect": { "wifi_min": 4, "outlets": true, "vibe": ["minimal"] },
+    "maxWarnings": 0
+  },
+  {
+    "id": "nl-03",
+    "type": "nl",
+    "query": "Silent library cafe for reading, no outlets needed",
+    "expect": { "noise_max": 1, "outlets": false, "vibe": ["quiet"] },
+    "maxWarnings": 0
+  },
+  {
+    "id": "nl-04",
+    "type": "nl",
+    "query": "Lively outdoor terrace for catching up with friends",
+    "expect": { "noise_max": 5, "vibe": ["lively"], "seating": ["outdoor"] },
+    "maxWarnings": 0
+  },
+  {
+    "id": "nl-05",
+    "type": "nl",
+    "query": "Cozy spot for a date with moderate noise",
+    "expect": { "noise_max": 3, "vibe": ["cozy"] },
+    "maxWarnings": 0
+  },
+  {
+    "id": "nl-06",
+    "type": "nl",
+    "query": "Coding all day on my laptop at a desk with fast internet",
+    "expect": { "wifi_min": 4, "outlets": true, "seating": ["table"] },
+    "maxWarnings": 0
+  },
+  {
+    "id": "nl-07",
+    "type": "nl",
+    "query": "High-speed wifi for Zoom calls at a quiet bar counter",
+    "expect": { "wifi_min": 4, "noise_max": 2, "vibe": ["quiet"], "seating": ["bar"] },
+    "maxWarnings": 0
+  },
+  {
+    "id": "nl-08",
+    "type": "nl",
+    "query": "Peaceful cafe with noise <= 2 and wifi >= 5 and sockets",
+    "expect": { "noise_max": 2, "wifi_min": 5, "outlets": true, "vibe": ["quiet"] },
+    "maxWarnings": 0
+  },
+  {
+    "id": "nl-09",
+    "type": "nl",
+    "query": "Warm comfortable couch seating with decent wifi",
+    "expect": { "wifi_min": 3, "vibe": ["cozy"], "seating": ["sofa"] },
+    "maxWarnings": 0
+  },
+  {
+    "id": "nl-10",
+    "type": "nl",
+    "query": "Buzzy energetic hangout with outdoor patio",
+    "expect": { "noise_max": 5, "vibe": ["lively"], "seating": ["outdoor"] },
+    "maxWarnings": 0
+  },
+  {
+    "id": "nl-11",
+    "type": "nl",
+    "query": "Modern bright studio with communal tables and charging",
+    "expect": { "outlets": true, "vibe": ["minimal"], "seating": ["table"] },
+    "maxWarnings": 0
+  },
+  {
+    "id": "nl-12",
+    "type": "nl",
+    "query": "Ultra-quiet unplugged garden cafe",
+    "expect": { "noise_max": 1, "outlets": false, "vibe": ["quiet"], "seating": ["outdoor"] },
+    "maxWarnings": 0
+  },
+  {
+    "id": "raw-13",
+    "type": "raw",
+    "raw": { "noise_max": 9, "wifi_min": "fast", "outlets": true, "vibe": ["cozy", "vibes", "quiet"], "seating": ["sofa"], "budget": 5 },
+    "expect": { "noise_max": 5, "outlets": true, "vibe": ["cozy", "quiet"], "seating": ["sofa"] },
+    "minWarnings": 4
+  },
+  {
+    "id": "raw-14",
+    "type": "raw",
+    "raw": { "noise_max": true, "wifi_min": false },
+    "expect": {},
+    "minWarnings": 2
+  },
+  {
+    "id": "raw-15",
+    "type": "raw",
+    "raw": { "wifi_min": 0, "noise_max": -2 },
+    "expect": { "wifi_min": 1, "noise_max": 1 },
+    "minWarnings": 2
+  },
+  {
+    "id": "raw-16",
+    "type": "raw",
+    "raw": { "outlets": "true", "vibe": ["minimal", "cyberpunk"] },
+    "expect": { "vibe": ["minimal"] },
+    "minWarnings": 2
+  },
+  {
+    "id": "raw-17",
+    "type": "raw",
+    "raw": { "where": "1=1; DROP TABLE Cafe;", "noise_max": 2 },
+    "expect": { "noise_max": 2 },
+    "minWarnings": 1
+  },
+  {
+    "id": "raw-18",
+    "type": "raw",
+    "raw": { "noise_max": 2.5, "wifi_min": 4.9 },
+    "expect": {},
+    "minWarnings": 2
+  },
+  {
+    "id": "raw-19",
+    "type": "raw",
+    "raw": { "vibe": "cozy", "seating": ["rooftop", "bar"] },
+    "expect": { "seating": ["bar"] },
+    "minWarnings": 2
+  },
+  {
+    "id": "raw-20",
+    "type": "raw",
+    "raw": { "noise_max": 2, "wifi_min": 4, "outlets": true, "vibe": ["quiet"], "seating": ["table"] },
+    "expect": { "noise_max": 2, "wifi_min": 4, "outlets": true, "vibe": ["quiet"], "seating": ["table"] },
+    "maxWarnings": 0
+  }
+]

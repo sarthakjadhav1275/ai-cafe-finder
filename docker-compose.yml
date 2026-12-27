@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cafe-finder-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cafe
+      POSTGRES_PASSWORD: cafe_dev_password
+      POSTGRES_DB: cafe_finder
+    ports:
+      - "5433:5432"
+    volumes:
+      - cafe_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cafe -d cafe_finder"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  cafe_pgdata:

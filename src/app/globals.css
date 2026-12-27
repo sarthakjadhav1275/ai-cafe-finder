@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-muted: #f4f1ec;
+  --fg: #1c1917;
+  --fg-muted: #57534e;
+  --border: #e5dfd6;
+  --accent: #1f5143;
+  --accent-hover: #173e33;
+  --accent-fg: #ffffff;
+  --accent-soft: #eaf2ef;
+  --amber: #9a5b13;
+  --amber-soft: #fef6e7;
+  --amber-border: #edd3a0;
+  --danger: #a63232;
+  --danger-soft: #fdefef;
+}
+
+.dark {
+  --bg: #141210;
+  --surface: #1d1a17;
+  --surface-muted: #26221e;
+  --fg: #f3efe9;
+  --fg-muted: #a8a095;
+  --border: #332e29;
+  --accent: #3d8b74;
+  --accent-hover: #4ba187;
+  --accent-fg: #0c1411;
+  --accent-soft: #1b2f29;
+  --amber: #e2a452;
+  --amber-soft: #2b2114;
+  --amber-border: #594122;
+  --danger: #e27878;
+  --danger-soft: #2e1b1b;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--fg);
+  --color-muted-foreground: var(--fg-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-amber-border: var(--amber-border);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-inter), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+/* Keep Leaflet controls crisp and subordinate to modals/headers */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--surface-muted);
+  z-index: 1;
+}
+
+/* Gently warm OSM tiles to harmonize with Roastline's stone/sage palette */
+.leaflet-tile-pane {
+  filter: sepia(0.12) saturate(0.78) contrast(0.96) brightness(1.01);
+}
+
+.dark .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.65) brightness(0.9);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.12);
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.leaflet-popup-tip {
+  background: var(--surface);
+}
