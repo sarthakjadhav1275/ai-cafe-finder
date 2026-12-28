@@ -4,41 +4,43 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Warm Linen Beige + Roasted Caramel / Espresso palette (zero green) */
-  --bg: #faf5ee;
-  --surface: #fffdf9;
-  --surface-muted: #f1e8da;
-  --fg: #2b1f17;
-  --fg-muted: #6e5d4f;
-  --border: #e2d5c3;
+  /* Warm linen beige ramp + single roasted caramel accent */
+  --bg: #f8f4ed;
+  --surface: #fdfbf7;
+  --surface-muted: #efe8dc;
+  --fg: #261d16;
+  --fg-secondary: #5c4f43;
+  --fg-muted: #706256;
+  --border: rgba(38, 29, 22, 0.1);
   --accent: #92400e;
-  --accent-hover: #71350f;
-  --accent-fg: #fffdf9;
-  --accent-soft: #f4e6d4;
+  --accent-hover: #74330c;
+  --accent-fg: #fdfbf7;
+  --accent-soft: #f2e4d2;
   --amber: #8a4b0f;
-  --amber-soft: #fdf2e3;
-  --amber-border: #e6c69e;
-  --danger: #b4233c;
-  --danger-soft: #fef1f3;
+  --amber-soft: #fbf0e1;
+  --amber-border: rgba(138, 75, 15, 0.24);
+  --danger: #a8283b;
+  --danger-soft: #fceff1;
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
-  /* Warm dark espresso & toasted walnut */
-  --bg: #181310;
-  --surface: #221b16;
-  --surface-muted: #2d241e;
-  --fg: #f5ece2;
-  --fg-muted: #b9a898;
-  --border: #3d3128;
+  --bg: #16120f;
+  --surface: #1e1915;
+  --surface-muted: #29221c;
+  --fg: #f3ebe1;
+  --fg-secondary: #c9bbae;
+  --fg-muted: #9e8f81;
+  --border: rgba(243, 235, 225, 0.1);
   --accent: #d4915a;
-  --accent-hover: #e0a370;
-  --accent-fg: #1a120c;
-  --accent-soft: #33251b;
-  --amber: #e6ad63;
-  --amber-soft: #2e2115;
-  --amber-border: #5c4228;
-  --danger: #f07b8f;
-  --danger-soft: #2e1b1f;
+  --accent-hover: #dfa16d;
+  --accent-fg: #18120d;
+  --accent-soft: #2e2219;
+  --amber: #e2a860;
+  --amber-soft: #2b2015;
+  --amber-border: rgba(226, 168, 96, 0.26);
+  --danger: #e97e8d;
+  --danger-soft: #2c1a1d;
 }
 
 @theme inline {
@@ -46,6 +48,7 @@
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
   --color-foreground: var(--fg);
+  --color-secondary-foreground: var(--fg-secondary);
   --color-muted-foreground: var(--fg-muted);
   --color-border: var(--border);
   --color-accent: var(--accent);
@@ -58,6 +61,7 @@
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --font-sans: var(--font-inter), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), Georgia, serif;
   --font-mono: var(--font-mono), ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 
@@ -72,7 +76,10 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Clean horizontal pill scroll strip (Airbnb style) */
+.font-display {
+  font-family: var(--font-display);
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -81,23 +88,44 @@ body {
   scrollbar-width: none;
 }
 
-/* Keep Leaflet controls crisp and subordinate to topbar/drawers */
 .leaflet-container {
   font-family: var(--font-sans);
   background: var(--surface-muted);
   z-index: 1;
 }
 
-/* Gently warm OSM tiles to harmonize with Roastline's linen beige & caramel palette */
 .leaflet-tile-pane {
-  filter: sepia(0.2) saturate(0.72) contrast(0.96) brightness(1.02);
+  filter: sepia(0.18) saturate(0.72) contrast(0.96) brightness(1.02);
 }
 
 .dark .leaflet-tile-pane {
-  filter: invert(0.92) sepia(0.22) hue-rotate(175deg) saturate(0.6) brightness(0.9);
+  filter: invert(0.92) sepia(0.2) hue-rotate(175deg) saturate(0.58) brightness(0.9);
 }
 
-/* Accessibility: crisp keyboard focus rings & reduced motion support */
+.leaflet-popup-content-wrapper {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(38, 29, 22, 0.14);
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: 232px !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--surface);
+}
+
+.roastline-pill-pin {
+  background: transparent;
+  border: none;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -110,28 +138,4 @@ body {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
-}
-
-.leaflet-popup-content-wrapper {
-  padding: 0;
-  overflow: hidden;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  box-shadow: 0 12px 28px rgba(28, 25, 23, 0.16);
-  background: var(--surface);
-  color: var(--fg);
-}
-
-.leaflet-popup-content {
-  margin: 0 !important;
-  width: 230px !important;
-}
-
-.leaflet-popup-tip {
-  background: var(--surface);
-}
-
-.roastline-pill-pin {
-  background: transparent;
-  border: none;
 }

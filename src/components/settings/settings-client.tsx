@@ -95,9 +95,9 @@ export function SettingsClient() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Settings &amp; privacy</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Control opt-in AI extraction, track daily quota, and review platform limits.
+        <h1 className="font-display text-3xl font-normal tracking-[-0.02em]">Settings and privacy</h1>
+        <p className="mt-1 text-sm text-secondary-foreground">
+          Control opt-in AI extraction, daily quota, and platform limits
         </p>
       </div>
 
@@ -183,7 +183,7 @@ export function SettingsClient() {
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-surface-muted">
               <div
-                className="h-full bg-accent transition-all"
+                className="h-full bg-accent"
                 style={{
                   width: `${Math.min(
                     100,
@@ -206,7 +206,7 @@ export function SettingsClient() {
 
       <Card className="p-5">
         <h2 className="inline-flex items-center gap-2 text-sm font-semibold">
-          <ShieldCheck className="h-4 w-4 text-accent" /> Privacy, Maps &amp; Supabase notes
+          <ShieldCheck className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} /> Privacy, Maps, and Supabase notes
         </h2>
         <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-muted-foreground">
           <li>

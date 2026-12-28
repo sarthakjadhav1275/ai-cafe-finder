@@ -92,9 +92,9 @@ export function ValidatorLabClient() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Filter validator lab</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Paste intentionally broken or adversarial model output to see <code className="font-mono">cleanFilters()</code> sanitize it before any query runs.
+        <h1 className="font-display text-3xl font-normal tracking-[-0.02em]">Filter validator lab</h1>
+        <p className="mt-1 text-sm text-secondary-foreground">
+          Paste broken or adversarial model JSON to inspect <code className="font-mono text-xs">cleanFilters()</code> before any query runs
         </p>
       </div>
 
@@ -117,7 +117,7 @@ export function ValidatorLabClient() {
       <div className="grid gap-5 lg:grid-cols-12">
         <Card className="p-5 lg:col-span-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold">Raw model JSON</h2>
+            <h2 className="text-sm font-medium">Raw model JSON</h2>
             <Badge variant="outline">untrusted input</Badge>
           </div>
           <Textarea
@@ -128,8 +128,8 @@ export function ValidatorLabClient() {
             className="mt-3 font-mono text-xs"
           />
           <Button className="mt-3 w-full" onClick={() => void runValidation()} disabled={loading}>
-            <Play className="h-3.5 w-3.5" />
-            {loading ? "Validating..." : "Run cleanFilters() & rank cafes"}
+            <Play className="h-4 w-4" strokeWidth={1.5} />
+            {loading ? "Validating" : "Run cleanFilters()"}
           </Button>
 
           <div className="mt-4 rounded-lg border border-border bg-surface-muted/60 p-3 text-xs text-muted-foreground">
@@ -158,7 +158,7 @@ export function ValidatorLabClient() {
             <>
               <Card className="p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-sm font-semibold">Sanitized output</h2>
+                  <h2 className="text-sm font-medium">Sanitized output</h2>
                   <div className="flex gap-2">
                     <Badge variant={result.warnings.length > 0 ? "amber" : "accent"}>
                       {result.warnings.length} warnings

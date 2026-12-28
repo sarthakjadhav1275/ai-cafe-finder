@@ -52,20 +52,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Airbnb-style clean top navigation bar */}
       <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          {/* Brand */}
-          <Link href="/discover" className="flex shrink-0 items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent text-accent-foreground">
-              <Coffee className="h-4 w-4" strokeWidth={1.9} />
+        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <Link href="/discover" className="flex shrink-0 items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+              <Coffee className="h-4 w-4" strokeWidth={1.5} />
             </span>
-            <span className="text-[17px] font-bold tracking-tight text-accent">
-              roastline
+            <span className="text-base font-medium tracking-tight text-foreground">
+              Roastline
             </span>
           </Link>
 
-          {/* Primary center nav (Airbnb clean destinations) */}
           <nav aria-label="Workspace navigation" className="hidden items-center gap-1 md:flex">
             {PRIMARY_NAV.map(({ href, label, icon: Icon }) => {
               const active = pathname === href || pathname.startsWith(`${href}/`);
@@ -74,31 +71,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   key={href}
                   href={href}
                   className={cn(
-                    "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                    "inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors duration-150",
                     active
-                      ? "bg-surface-muted text-foreground font-semibold"
+                      ? "bg-surface-muted text-foreground"
                       : "text-muted-foreground hover:bg-surface-muted/60 hover:text-foreground"
                   )}
                 >
-                  <Icon className={cn("h-4 w-4", active ? "text-accent" : "")} strokeWidth={1.8} />
+                  <Icon
+                    className={cn("h-4 w-4", active ? "text-foreground" : "text-muted-foreground")}
+                    strokeWidth={1.5}
+                  />
                   {label}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right actions: Filter lab link, theme toggle, Airbnb profile menu pill */}
           <div className="flex items-center gap-2">
             <Link
               href="/validator"
               className={cn(
-                "hidden items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium transition-colors sm:inline-flex",
+                "hidden h-9 items-center gap-2 rounded-lg px-3 text-sm transition-colors duration-150 sm:inline-flex",
                 pathname.startsWith("/validator")
-                  ? "bg-accent-soft text-accent"
-                  : "text-muted-foreground hover:bg-surface-muted hover:text-foreground"
+                  ? "bg-surface-muted font-medium text-foreground"
+                  : "text-muted-foreground hover:bg-surface-muted/60 hover:text-foreground"
               )}
             >
-              <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.8} />
+              <ShieldCheck className="h-4 w-4" strokeWidth={1.5} />
               Filter lab
             </Link>
 
@@ -106,12 +105,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               aria-label="Toggle theme"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 hover:bg-surface-muted hover:text-foreground cursor-pointer"
             >
               {theme === "dark" ? (
-                <Sun className="h-4 w-4" strokeWidth={1.8} />
+                <Sun className="h-4 w-4" strokeWidth={1.5} />
               ) : (
-                <Moon className="h-4 w-4" strokeWidth={1.8} />
+                <Moon className="h-4 w-4" strokeWidth={1.5} />
               )}
             </button>
 
@@ -121,21 +120,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 aria-label="Account menu"
                 aria-expanded={menuOpen}
                 onClick={() => setMenuOpen((o) => !o)}
-                className="flex h-10 items-center gap-2.5 rounded-full border border-border bg-surface pl-3 pr-1.5 text-sm shadow-xs transition-shadow hover:shadow-md cursor-pointer"
+                className="flex h-9 items-center gap-2 rounded-lg border border-border bg-surface pl-2 pr-1 text-sm transition-colors duration-150 hover:bg-surface-muted/50 cursor-pointer"
               >
-                <Menu className="h-4 w-4 text-foreground" strokeWidth={1.8} />
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent font-mono text-[11px] font-semibold text-accent-foreground">
+                <Menu className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
+                <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent font-mono text-xs font-medium text-accent-foreground">
                   {initials}
                 </span>
               </button>
 
               {menuOpen ? (
-                <div className="absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-border bg-surface py-1.5 shadow-xl">
-                  <div className="border-b border-border px-4 py-2.5">
-                    <p className="truncate text-sm font-semibold text-foreground">
+                <div className="absolute right-0 mt-2 w-56 overflow-hidden rounded-xl border border-border bg-surface py-1 shadow-[0_8px_24px_rgba(38,29,22,0.1)]">
+                  <div className="border-b border-border px-4 py-3">
+                    <p className="truncate text-sm font-medium text-foreground">
                       {session?.user?.name || "Account"}
                     </p>
-                    <p className="truncate font-mono text-[11px] text-muted-foreground">
+                    <p className="truncate font-mono text-xs text-muted-foreground">
                       {session?.user?.email || ""}
                     </p>
                   </div>
@@ -146,9 +145,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         key={href}
                         href={href}
                         onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-foreground hover:bg-surface-muted"
+                        className="flex h-9 items-center gap-2.5 px-4 text-sm text-foreground hover:bg-surface-muted"
                       >
-                        <Icon className="h-4 w-4 text-muted-foreground" strokeWidth={1.7} />
+                        <Icon className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
                         {label}
                       </Link>
                     ))}
@@ -157,26 +156,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <Link
                     href="/validator"
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-4 py-2 text-sm text-foreground hover:bg-surface-muted"
+                    className="flex h-9 items-center gap-2.5 px-4 text-sm text-foreground hover:bg-surface-muted"
                   >
-                    <ShieldCheck className="h-4 w-4 text-muted-foreground" strokeWidth={1.7} />
+                    <ShieldCheck className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
                     Filter validator lab
                   </Link>
                   <Link
                     href="/settings"
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-4 py-2 text-sm text-foreground hover:bg-surface-muted"
+                    className="flex h-9 items-center gap-2.5 px-4 text-sm text-foreground hover:bg-surface-muted"
                   >
-                    <Settings className="h-4 w-4 text-muted-foreground" strokeWidth={1.7} />
-                    Settings &amp; privacy
+                    <Settings className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
+                    Settings and privacy
                   </Link>
                   <div className="my-1 border-t border-border" />
                   <button
                     type="button"
                     onClick={() => void signOut({ callbackUrl: "/login" })}
-                    className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-foreground hover:bg-surface-muted cursor-pointer"
+                    className="flex h-9 w-full items-center gap-2.5 px-4 text-left text-sm text-foreground hover:bg-surface-muted cursor-pointer"
                   >
-                    <LogOut className="h-4 w-4 text-muted-foreground" strokeWidth={1.7} />
+                    <LogOut className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
                     Sign out
                   </button>
                 </div>
@@ -189,7 +188,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main
         className={cn(
           "mx-auto w-full px-4 sm:px-6 lg:px-8",
-          isWide ? "max-w-[1600px] py-4" : "max-w-6xl py-7"
+          isWide ? "max-w-[1600px] py-6" : "max-w-6xl py-8"
         )}
       >
         {children}

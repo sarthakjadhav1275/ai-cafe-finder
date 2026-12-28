@@ -98,15 +98,15 @@ export function FriendsClient() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Friends &amp; private picks</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Each accepted friend adds +0.10 to matching cafes (counted once, capped at +0.30). Non-friends never see your recommendations.
+        <h1 className="font-display text-3xl font-normal tracking-[-0.02em]">Friends and private picks</h1>
+        <p className="mt-1 text-sm text-secondary-foreground">
+          Each accepted friend adds +0.10 to matched cafes (capped at +0.30). Non-friends never see your recommendations.
         </p>
       </div>
 
       <Card className="border-accent/25 bg-accent-soft/50 p-4 text-xs text-foreground">
-        <p className="inline-flex items-center gap-1.5 font-semibold text-accent">
-          <Lock className="h-3.5 w-3.5" /> Row-level privacy enforced
+        <p className="inline-flex items-center gap-1.5 font-medium text-accent">
+          <Lock className="h-4 w-4" strokeWidth={1.5} /> Row-level privacy enforced
         </p>
         <p className="mt-1 text-muted-foreground">
           PostgreSQL RLS policies in <code className="font-mono">prisma/rls.sql</code> and matching API guards hide private drafts and non-friend accounts. Try signing in as{" "}

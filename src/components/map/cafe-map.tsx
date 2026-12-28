@@ -38,28 +38,27 @@ function escapeHtml(text: string): string {
     .replaceAll('"', "&quot;");
 }
 
-function makePillIcon(
-  cafe: MapCafePin,
-  selected: boolean
-): L.DivIcon {
+function makePillIcon(cafe: MapCafePin, selected: boolean): L.DivIcon {
   const hasFriends = cafe.uniqueFriendsCount > 0;
   const label = hasFriends
-    ? `★ ${cafe.uniqueFriendsCount}`
+    ? `${cafe.uniqueFriendsCount} friend${cafe.uniqueFriendsCount === 1 ? "" : "s"}`
     : `Wi-Fi ${cafe.wifiRating}`;
 
-  const bg = selected ? "#2b1f17" : hasFriends ? "#92400e" : "#fffdf9";
-  const fg = selected || hasFriends ? "#fffdf9" : "#2b1f17";
-  const border = selected ? "#2b1f17" : hasFriends ? "#92400e" : "#d8c7b0";
-  const scale = selected ? "scale(1.12)" : "scale(1)";
+  const bg = selected ? "#261d16" : hasFriends ? "#92400e" : "#fdfbf7";
+  const fg = selected || hasFriends ? "#fdfbf7" : "#261d16";
+  const border = selected ? "#261d16" : hasFriends ? "#92400e" : "rgba(38,29,22,0.16)";
   const shadow = selected
-    ? "0 6px 16px rgba(28,25,23,0.28)"
-    : "0 2px 8px rgba(28,25,23,0.14)";
+    ? "0 4px 12px rgba(38,29,22,0.22)"
+    : "0 1px 3px rgba(38,29,22,0.12)";
+  const dot = hasFriends
+    ? `<span style="width:5px;height:5px;border-radius:9999px;background:#fdfbf7;display:inline-block;margin-right:5px;"></span>`
+    : "";
 
   return L.divIcon({
     className: "roastline-pill-pin",
-    html: `<div style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:4px 9px;border-radius:9999px;background:${bg};color:${fg};border:1px solid ${border};font-size:11px;font-weight:700;letter-spacing:-0.01em;box-shadow:${shadow};transform:${scale};transition:all 140ms ease;cursor:pointer;">${label}</div>`,
-    iconSize: [58, 26],
-    iconAnchor: [29, 13],
+    html: `<div style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:4px 8px;border-radius:8px;background:${bg};color:${fg};border:1px solid ${border};font-size:11px;font-weight:500;font-variant-numeric:tabular-nums;box-shadow:${shadow};transition:background-color 150ms cubic-bezier(0.22,1,0.36,1),border-color 150ms cubic-bezier(0.22,1,0.36,1);cursor:pointer;">${dot}${label}</div>`,
+    iconSize: [64, 24],
+    iconAnchor: [32, 12],
     popupAnchor: [0, -14],
   });
 }
@@ -123,19 +122,19 @@ export function CafeMap({
 
       const friendsLine =
         cafe.uniqueFriendsCount > 0
-          ? `<div style="color:#92400e;font-weight:600;margin-top:4px;font-size:11px;">★ ${cafe.uniqueFriendsCount} friend ${
+          ? `<div style="display:flex;align-items:center;gap:6px;color:#92400e;font-weight:500;margin-top:6px;font-size:12px;"><span style="width:6px;height:6px;border-radius:9999px;background:#92400e;display:inline-block;"></span>${cafe.uniqueFriendsCount} friend ${
               cafe.uniqueFriendsCount === 1 ? "pick" : "picks"
             }</div>`
           : "";
 
       marker.bindPopup(
         `<a href="/cafes/${encodeURIComponent(cafe.slug)}" style="display:block;text-decoration:none;color:inherit;">
-          <img src="${photo}" alt="${escapeHtml(cafe.name)}" style="width:100%;height:118px;object-fit:cover;display:block;" />
-          <div style="padding:10px 12px;">
-            <div style="font-weight:600;font-size:13px;color:#1c1917;line-height:1.25;">${escapeHtml(cafe.name)}</div>
-            <div style="font-size:11.5px;color:#6b6560;margin-top:2px;">${escapeHtml(cafe.neighborhood)}</div>
-            <div style="font-size:11px;color:#1c1917;margin-top:5px;">
-              Wi-Fi ${cafe.wifiRating}/5 &middot; Noise ${cafe.noiseLevel}/5 &middot; ${
+          <img src="${photo}" alt="${escapeHtml(cafe.name)}" style="width:100%;height:120px;object-fit:cover;display:block;" />
+          <div style="padding:12px;">
+            <div style="font-weight:500;font-size:14px;color:#261d16;line-height:1.25;">${escapeHtml(cafe.name)}</div>
+            <div style="font-size:12px;color:#706256;margin-top:2px;">${escapeHtml(cafe.neighborhood)}</div>
+            <div style="font-family:monospace;font-size:11px;color:#5c4f43;margin-top:6px;font-variant-numeric:tabular-nums;">
+              Wi-Fi ${cafe.wifiRating}/5 · Noise ${cafe.noiseLevel}/5 · ${
                 cafe.hasOutlets ? "Outlets" : "No outlets"
               }
             </div>
@@ -159,7 +158,7 @@ export function CafeMap({
       if (bounds.length === 1) {
         map.setView(bounds[0], 14, { animate: false });
       } else if (bounds.length > 1) {
-        map.fitBounds(bounds, { padding: [42, 42], maxZoom: 13 });
+        map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
       }
     }
   }, [cafes, selectedId, onSelect]);
@@ -169,15 +168,15 @@ export function CafeMap({
       className={`relative w-full overflow-hidden rounded-2xl border border-border bg-surface-muted ${heightClass}`}
     >
       <div ref={containerRef} className="h-full w-full" aria-label="Mumbai cafe map" />
-      <div className="pointer-events-none absolute bottom-3 left-3 z-[400] flex items-center gap-3 rounded-full border border-border bg-surface/95 px-3 py-1.5 text-[11px] font-medium text-foreground shadow-sm backdrop-blur-sm">
+      <div className="pointer-events-none absolute bottom-3 left-3 z-[400] flex items-center gap-3 rounded-lg border border-border bg-surface/95 px-3 py-2 text-xs text-secondary-foreground shadow-[0_1px_2px_rgba(38,29,22,0.06)]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-accent" /> Friend pick
+          <span className="h-2 w-2 rounded-full bg-accent" /> Friend pick
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full border border-border bg-surface" /> Match
+          <span className="h-2 w-2 rounded-full border border-border bg-surface" /> Match
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#2b1f17]" /> Selected
+          <span className="h-2 w-2 rounded-full bg-foreground" /> Selected
         </span>
       </div>
     </div>
