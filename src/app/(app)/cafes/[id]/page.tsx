@@ -10,3 +10,4 @@ export default async function CafeDetailPage({
   const { id } = await params;
   return <CafeDetailClient idOrSlug={id} />;
 }
+

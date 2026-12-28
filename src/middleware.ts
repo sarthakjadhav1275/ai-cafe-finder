@@ -12,6 +12,12 @@ const PROTECTED_PREFIXES = [
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  // Allow static image assets (e.g. /cafes/*.jpg) on public pages like Landing
+  if (/\.(jpg|jpeg|png|webp|gif|svg|ico)$/i.test(pathname)) {
+    return NextResponse.next();
+  }
+
   const isProtected = PROTECTED_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
   );

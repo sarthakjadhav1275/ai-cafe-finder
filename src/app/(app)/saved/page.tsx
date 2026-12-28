@@ -5,3 +5,4 @@ export const metadata = { title: "Saved" };
 export default function SavedPage() {
   return <SavedClient />;
 }
+

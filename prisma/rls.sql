@@ -109,3 +109,4 @@ CREATE POLICY search_analysis_owner_policy ON "SearchAnalysis"
   FOR ALL
   USING ("userId" = app_current_user_id())
   WITH CHECK ("userId" = app_current_user_id());
+

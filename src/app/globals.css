@@ -4,12 +4,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #faf8f5;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-muted: #f4f1ec;
+  --surface-muted: #f7f5f2;
   --fg: #1c1917;
-  --fg-muted: #57534e;
-  --border: #e5dfd6;
+  --fg-muted: #6b6560;
+  --border: #e6e1da;
   --accent: #1f5143;
   --accent-hover: #173e33;
   --accent-fg: #ffffff;
@@ -17,8 +17,8 @@
   --amber: #9a5b13;
   --amber-soft: #fef6e7;
   --amber-border: #edd3a0;
-  --danger: #a63232;
-  --danger-soft: #fdefef;
+  --danger: #b4233c;
+  --danger-soft: #fef1f3;
 }
 
 .dark {
@@ -35,8 +35,8 @@
   --amber: #e2a452;
   --amber-soft: #2b2114;
   --amber-border: #594122;
-  --danger: #e27878;
-  --danger-soft: #2e1b1b;
+  --danger: #f07b8f;
+  --danger-soft: #2e1b1f;
 }
 
 @theme inline {
@@ -70,16 +70,25 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Keep Leaflet controls crisp and subordinate to modals/headers */
+/* Clean horizontal pill scroll strip (Airbnb style) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Keep Leaflet controls crisp and subordinate to topbar/drawers */
 .leaflet-container {
   font-family: var(--font-sans);
   background: var(--surface-muted);
   z-index: 1;
 }
 
-/* Gently warm OSM tiles to harmonize with Roastline's stone/sage palette */
+/* Gently warm OSM tiles to harmonize with Roastline's airy white/sage palette */
 .leaflet-tile-pane {
-  filter: sepia(0.12) saturate(0.78) contrast(0.96) brightness(1.01);
+  filter: sepia(0.08) saturate(0.82) contrast(0.97) brightness(1.02);
 }
 
 .dark .leaflet-tile-pane {
@@ -87,13 +96,25 @@ body {
 }
 
 .leaflet-popup-content-wrapper {
-  border-radius: 10px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
   border: 1px solid var(--border);
-  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.12);
+  box-shadow: 0 12px 28px rgba(28, 25, 23, 0.16);
   background: var(--surface);
   color: var(--fg);
 }
 
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: 230px !important;
+}
+
 .leaflet-popup-tip {
   background: var(--surface);
+}
+
+.roastline-pill-pin {
+  background: transparent;
+  border: none;
 }

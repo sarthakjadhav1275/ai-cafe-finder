@@ -10,17 +10,17 @@ Roastline never passes raw model JSON into a database query: every extracted fil
 
 ## Screenshots
 
-| Landing | Discover (Validated Filter Trace + Live Map) |
+| Landing | Discover (Airbnb-Style Search Pill + Split Map) |
 | --- | --- |
 | ![Landing Page](./docs/screenshots/01-landing.png) | ![Discover Cafes](./docs/screenshots/02-discover.png) |
 
-| Cafe Details & Friend Picks | Filter Validator Lab |
+| Slide-Over "How Matched" Drawer | Cafe Listing & 3-Photo Mosaic |
 | --- | --- |
-| ![Cafe Detail](./docs/screenshots/03-cafe-detail.png) | ![Filter Validator Lab](./docs/screenshots/04-validator-lab.png) |
+| ![How Matched Drawer](./docs/screenshots/03-how-matched-drawer.png) | ![Cafe Detail](./docs/screenshots/04-cafe-detail.png) |
 
-| Friends & Row-Level Privacy | Settings & Privacy Controls |
+| Saved Wishlist | Filter Validator Lab |
 | --- | --- |
-| ![Friends](./docs/screenshots/05-friends.png) | ![Settings](./docs/screenshots/06-settings.png) |
+| ![Saved Cafes](./docs/screenshots/05-saved.png) | ![Filter Validator Lab](./docs/screenshots/06-validator-lab.png) |
 
 ## Key Features
 

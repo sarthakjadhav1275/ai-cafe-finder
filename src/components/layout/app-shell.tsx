@@ -4,11 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import { useTheme } from "next-themes";
+import { useEffect, useRef, useState } from "react";
 import {
   Bookmark,
   Coffee,
   Compass,
   LogOut,
+  Menu,
   Moon,
   Settings,
   ShieldCheck,
@@ -16,25 +18,31 @@ import {
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 
-const NAV_ITEMS = [
-  { href: "/discover", label: "Discover", icon: Compass },
-  { href: "/validator", label: "Filter lab", icon: ShieldCheck },
+const PRIMARY_NAV = [
+  { href: "/discover", label: "Explore", icon: Compass },
   { href: "/friends", label: "Friends", icon: Users },
   { href: "/saved", label: "Saved", icon: Bookmark },
-  { href: "/settings", label: "Settings", icon: Settings },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { data: session } = useSession();
   const { theme, setTheme } = useTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
 
-  const currentLabel =
-    NAV_ITEMS.find((i) => pathname === i.href || pathname.startsWith(`${i.href}/`))?.label ??
-    (pathname.startsWith("/cafes/") ? "Cafe details" : "Roastline");
+  useEffect(() => {
+    function onOutside(e: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
+  }, []);
 
+  const isWide = pathname === "/discover";
   const initials = (session?.user?.name || "U")
     .split(" ")
     .map((p) => p[0])
@@ -43,99 +51,149 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     .toUpperCase();
 
   return (
-    <div className="flex min-h-screen bg-background text-foreground">
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-surface md:flex">
-        <div className="flex h-14 items-center gap-2.5 border-b border-border px-5">
-          <Link href="/discover" className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-accent-foreground">
-              <Coffee className="h-4 w-4" strokeWidth={1.8} />
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Airbnb-style clean top navigation bar */}
+      <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-md">
+        <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          {/* Brand */}
+          <Link href="/discover" className="flex shrink-0 items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+              <Coffee className="h-4 w-4" strokeWidth={1.9} />
             </span>
-            <span className="text-[15px] font-semibold tracking-tight">Roastline</span>
+            <span className="text-[17px] font-bold tracking-tight text-accent">
+              roastline
+            </span>
           </Link>
-        </div>
 
-        <nav aria-label="Workspace navigation" className="flex-1 p-3">
-          <p className="px-2.5 pb-2 text-xs font-medium text-muted-foreground">Mumbai · Demo</p>
-          <ul className="space-y-0.5">
-            {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+          {/* Primary center nav (Airbnb clean destinations) */}
+          <nav aria-label="Workspace navigation" className="hidden items-center gap-1 md:flex">
+            {PRIMARY_NAV.map(({ href, label, icon: Icon }) => {
               const active = pathname === href || pathname.startsWith(`${href}/`);
               return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className={cn(
-                      "flex items-center gap-2.5 rounded-lg border px-2.5 py-2 text-sm font-medium transition-colors",
-                      active
-                        ? "border-border bg-surface-muted text-foreground"
-                        : "border-transparent text-muted-foreground hover:bg-surface-muted/70 hover:text-foreground"
-                    )}
-                  >
-                    <Icon
-                      className={cn("h-4 w-4", active ? "text-accent" : "text-muted-foreground")}
-                      strokeWidth={1.7}
-                    />
-                    {label}
-                  </Link>
-                </li>
+                <Link
+                  key={href}
+                  href={href}
+                  className={cn(
+                    "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                    active
+                      ? "bg-surface-muted text-foreground font-semibold"
+                      : "text-muted-foreground hover:bg-surface-muted/60 hover:text-foreground"
+                  )}
+                >
+                  <Icon className={cn("h-4 w-4", active ? "text-accent" : "")} strokeWidth={1.8} />
+                  {label}
+                </Link>
               );
             })}
-          </ul>
-        </nav>
+          </nav>
 
-        <div className="border-t border-border p-4">
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            Every filter passes deterministic validation before querying. Friend picks stay private.
-          </p>
-        </div>
-      </aside>
-
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 items-center justify-between border-b border-border bg-surface px-4 md:px-6">
-          <div className="flex items-center gap-3">
-            <Link href="/discover" className="flex items-center gap-2 md:hidden">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-accent-foreground">
-                <Coffee className="h-4 w-4" strokeWidth={1.8} />
-              </span>
-            </Link>
-            <p className="text-sm font-medium text-foreground">{currentLabel}</p>
-          </div>
-
+          {/* Right actions: Filter lab link, theme toggle, Airbnb profile menu pill */}
           <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="icon"
+            <Link
+              href="/validator"
+              className={cn(
+                "hidden items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium transition-colors sm:inline-flex",
+                pathname.startsWith("/validator")
+                  ? "bg-accent-soft text-accent"
+                  : "text-muted-foreground hover:bg-surface-muted hover:text-foreground"
+              )}
+            >
+              <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.8} />
+              Filter lab
+            </Link>
+
+            <button
+              type="button"
               aria-label="Toggle theme"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground cursor-pointer"
             >
               {theme === "dark" ? (
-                <Sun className="h-4 w-4" strokeWidth={1.7} />
+                <Sun className="h-4 w-4" strokeWidth={1.8} />
               ) : (
-                <Moon className="h-4 w-4" strokeWidth={1.7} />
+                <Moon className="h-4 w-4" strokeWidth={1.8} />
               )}
-            </Button>
+            </button>
 
-            <div className="hidden items-center gap-2 rounded-lg border border-border bg-surface-muted/60 px-2.5 py-1 text-xs sm:flex">
-              <span className="flex h-5 w-5 items-center justify-center rounded bg-accent-soft font-mono text-[10px] font-semibold text-accent">
-                {initials}
-              </span>
-              <span className="font-medium text-foreground">
-                {session?.user?.name || "Account"}
-              </span>
+            <div className="relative" ref={menuRef}>
+              <button
+                type="button"
+                aria-label="Account menu"
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen((o) => !o)}
+                className="flex h-10 items-center gap-2.5 rounded-full border border-border bg-surface pl-3 pr-1.5 text-sm shadow-xs transition-shadow hover:shadow-md cursor-pointer"
+              >
+                <Menu className="h-4 w-4 text-foreground" strokeWidth={1.8} />
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent font-mono text-[11px] font-semibold text-accent-foreground">
+                  {initials}
+                </span>
+              </button>
+
+              {menuOpen ? (
+                <div className="absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-border bg-surface py-1.5 shadow-xl">
+                  <div className="border-b border-border px-4 py-2.5">
+                    <p className="truncate text-sm font-semibold text-foreground">
+                      {session?.user?.name || "Account"}
+                    </p>
+                    <p className="truncate font-mono text-[11px] text-muted-foreground">
+                      {session?.user?.email || ""}
+                    </p>
+                  </div>
+
+                  <div className="py-1 md:hidden">
+                    {PRIMARY_NAV.map(({ href, label, icon: Icon }) => (
+                      <Link
+                        key={href}
+                        href={href}
+                        onClick={() => setMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-foreground hover:bg-surface-muted"
+                      >
+                        <Icon className="h-4 w-4 text-muted-foreground" strokeWidth={1.7} />
+                        {label}
+                      </Link>
+                    ))}
+                  </div>
+
+                  <Link
+                    href="/validator"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center gap-2.5 px-4 py-2 text-sm text-foreground hover:bg-surface-muted"
+                  >
+                    <ShieldCheck className="h-4 w-4 text-muted-foreground" strokeWidth={1.7} />
+                    Filter validator lab
+                  </Link>
+                  <Link
+                    href="/settings"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center gap-2.5 px-4 py-2 text-sm text-foreground hover:bg-surface-muted"
+                  >
+                    <Settings className="h-4 w-4 text-muted-foreground" strokeWidth={1.7} />
+                    Settings &amp; privacy
+                  </Link>
+                  <div className="my-1 border-t border-border" />
+                  <button
+                    type="button"
+                    onClick={() => void signOut({ callbackUrl: "/login" })}
+                    className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-foreground hover:bg-surface-muted cursor-pointer"
+                  >
+                    <LogOut className="h-4 w-4 text-muted-foreground" strokeWidth={1.7} />
+                    Sign out
+                  </button>
+                </div>
+              ) : null}
             </div>
-
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => void signOut({ callbackUrl: "/login" })}
-            >
-              <LogOut className="h-3.5 w-3.5" strokeWidth={1.7} />
-              <span className="hidden sm:inline">Sign out</span>
-            </Button>
           </div>
-        </header>
+        </div>
+      </header>
 
-        <main className="mx-auto w-full max-w-[1380px] flex-1 p-4 md:p-6">{children}</main>
-      </div>
+      <main
+        className={cn(
+          "mx-auto w-full px-4 sm:px-6 lg:px-8",
+          isWide ? "max-w-[1600px] py-4" : "max-w-6xl py-7"
+        )}
+      >
+        {children}
+      </main>
     </div>
   );
 }

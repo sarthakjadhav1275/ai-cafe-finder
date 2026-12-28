@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import L from "leaflet";
+import { getCafePhoto } from "@/lib/cafe-photos";
 
 export interface MapCafePin {
   id: string;
@@ -13,6 +14,8 @@ export interface MapCafePin {
   wifiRating: number;
   noiseLevel: number;
   hasOutlets: boolean;
+  vibes?: string[];
+  seating?: string[];
   score: number;
   uniqueFriendsCount: number;
   labels: string[];
@@ -35,16 +38,29 @@ function escapeHtml(text: string): string {
     .replaceAll('"', "&quot;");
 }
 
-function makePinIcon(selected: boolean, hasFriends: boolean): L.DivIcon {
-  const bg = selected ? "#9a5b13" : hasFriends ? "#1f5143" : "#3f3a34";
-  const size = selected ? 20 : 14;
-  const ring = selected ? "0 0 0 4px rgba(154,91,19,0.22)" : "0 2px 6px rgba(0,0,0,0.25)";
+function makePillIcon(
+  cafe: MapCafePin,
+  selected: boolean
+): L.DivIcon {
+  const hasFriends = cafe.uniqueFriendsCount > 0;
+  const label = hasFriends
+    ? `★ ${cafe.uniqueFriendsCount}`
+    : `Wi-Fi ${cafe.wifiRating}`;
+
+  const bg = selected ? "#1c1917" : hasFriends ? "#1f5143" : "#ffffff";
+  const fg = selected || hasFriends ? "#ffffff" : "#1c1917";
+  const border = selected ? "#1c1917" : hasFriends ? "#1f5143" : "#d6d0c8";
+  const scale = selected ? "scale(1.12)" : "scale(1)";
+  const shadow = selected
+    ? "0 6px 16px rgba(28,25,23,0.28)"
+    : "0 2px 8px rgba(28,25,23,0.14)";
+
   return L.divIcon({
-    className: "roastline-pin",
-    html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:${bg};border:2.5px solid #ffffff;box-shadow:${ring};transition:transform 120ms;"></div>`,
-    iconSize: [size, size],
-    iconAnchor: [size / 2, size / 2],
-    popupAnchor: [0, -size / 2 - 2],
+    className: "roastline-pill-pin",
+    html: `<div style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:4px 9px;border-radius:9999px;background:${bg};color:${fg};border:1px solid ${border};font-size:11px;font-weight:700;letter-spacing:-0.01em;box-shadow:${shadow};transform:${scale};transition:all 140ms ease;cursor:pointer;">${label}</div>`,
+    iconSize: [58, 26],
+    iconAnchor: [29, 13],
+    popupAnchor: [0, -14],
   });
 }
 
@@ -52,12 +68,13 @@ export function CafeMap({
   cafes,
   selectedId = null,
   onSelect,
-  heightClass = "h-[460px]",
+  heightClass = "h-[520px]",
 }: CafeMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
   const markerMapRef = useRef<Map<string, L.Marker>>(new Map());
+  const fittedRef = useRef<string>("");
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -65,7 +82,7 @@ export function CafeMap({
     const map = L.map(containerRef.current, {
       center: MUMBAI_CENTER,
       zoom: 12,
-      scrollWheelZoom: false,
+      scrollWheelZoom: true,
       zoomControl: true,
     });
 
@@ -76,7 +93,6 @@ export function CafeMap({
 
     layerRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
-
     const markers = markerMapRef.current;
 
     return () => {
@@ -99,32 +115,33 @@ export function CafeMap({
 
     for (const cafe of cafes) {
       const isSelected = cafe.id === selectedId;
+      const photo = getCafePhoto(cafe.slug, cafe.vibes, cafe.seating);
       const marker = L.marker([cafe.latitude, cafe.longitude], {
-        icon: makePinIcon(isSelected, cafe.uniqueFriendsCount > 0),
-        zIndexOffset: isSelected ? 500 : cafe.uniqueFriendsCount > 0 ? 100 : 0,
+        icon: makePillIcon(cafe, isSelected),
+        zIndexOffset: isSelected ? 600 : cafe.uniqueFriendsCount > 0 ? 200 : 0,
       });
 
       const friendsLine =
         cafe.uniqueFriendsCount > 0
-          ? `<div style="color:#1f5143;font-weight:600;margin-top:4px;">${cafe.uniqueFriendsCount} friend ${
+          ? `<div style="color:#1f5143;font-weight:600;margin-top:4px;font-size:11px;">★ ${cafe.uniqueFriendsCount} friend ${
               cafe.uniqueFriendsCount === 1 ? "pick" : "picks"
             }</div>`
           : "";
 
       marker.bindPopup(
-        `<div style="min-width:170px;font-size:12px;line-height:1.4;">
-          <div style="font-weight:600;color:#1c1917;">${escapeHtml(cafe.name)}</div>
-          <div style="color:#57534e;margin-bottom:4px;">${escapeHtml(cafe.neighborhood)}</div>
-          <div style="font-family:monospace;font-size:11px;color:#1c1917;">
-            Wi-Fi ${cafe.wifiRating}/5 &middot; Noise ${cafe.noiseLevel}/5 &middot; ${
-              cafe.hasOutlets ? "Outlets" : "No outlets"
-            }
+        `<a href="/cafes/${encodeURIComponent(cafe.slug)}" style="display:block;text-decoration:none;color:inherit;">
+          <img src="${photo}" alt="${escapeHtml(cafe.name)}" style="width:100%;height:118px;object-fit:cover;display:block;" />
+          <div style="padding:10px 12px;">
+            <div style="font-weight:600;font-size:13px;color:#1c1917;line-height:1.25;">${escapeHtml(cafe.name)}</div>
+            <div style="font-size:11.5px;color:#6b6560;margin-top:2px;">${escapeHtml(cafe.neighborhood)}</div>
+            <div style="font-size:11px;color:#1c1917;margin-top:5px;">
+              Wi-Fi ${cafe.wifiRating}/5 &middot; Noise ${cafe.noiseLevel}/5 &middot; ${
+                cafe.hasOutlets ? "Outlets" : "No outlets"
+              }
+            </div>
+            ${friendsLine}
           </div>
-          ${friendsLine}
-          <a href="/cafes/${encodeURIComponent(
-            cafe.slug
-          )}" style="display:inline-block;margin-top:6px;color:#1f5143;font-weight:600;text-decoration:underline;">View details</a>
-        </div>`
+        </a>`
       );
 
       marker.on("click", () => {
@@ -136,36 +153,31 @@ export function CafeMap({
       bounds.push([cafe.latitude, cafe.longitude]);
     }
 
-    if (bounds.length === 1) {
-      map.setView(bounds[0], 14, { animate: false });
-    } else if (bounds.length > 1 && !selectedId) {
-      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 13 });
+    const fitKey = cafes.map((c) => c.id).sort().join(",");
+    if (fitKey !== fittedRef.current) {
+      fittedRef.current = fitKey;
+      if (bounds.length === 1) {
+        map.setView(bounds[0], 14, { animate: false });
+      } else if (bounds.length > 1) {
+        map.fitBounds(bounds, { padding: [42, 42], maxZoom: 13 });
+      }
     }
   }, [cafes, selectedId, onSelect]);
 
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !selectedId) return;
-    const marker = markerMapRef.current.get(selectedId);
-    if (marker) {
-      map.panTo(marker.getLatLng(), { animate: true, duration: 0.35 });
-    }
-  }, [selectedId]);
-
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-xl border border-border bg-surface-muted ${heightClass}`}
+      className={`relative w-full overflow-hidden rounded-2xl border border-border bg-surface-muted ${heightClass}`}
     >
       <div ref={containerRef} className="h-full w-full" aria-label="Mumbai cafe map" />
-      <div className="pointer-events-none absolute bottom-2.5 left-2.5 z-[400] flex items-center gap-3 rounded-lg border border-border bg-surface/95 px-2.5 py-1.5 text-[11px] text-muted-foreground backdrop-blur-sm">
+      <div className="pointer-events-none absolute bottom-3 left-3 z-[400] flex items-center gap-3 rounded-full border border-border bg-surface/95 px-3 py-1.5 text-[11px] font-medium text-foreground shadow-sm backdrop-blur-sm">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-accent" /> Friend pick
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#3f3a34]" /> Match
+          <span className="h-2.5 w-2.5 rounded-full border border-border bg-surface" /> Match
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-amber" /> Selected
+          <span className="h-2.5 w-2.5 rounded-full bg-[#1c1917]" /> Selected
         </span>
       </div>
     </div>

@@ -133,3 +133,4 @@ model SearchAnalysis {
   @@index([userId, queryHash])
   @@index([userId, createdAt])
 }
+
