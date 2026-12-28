@@ -47,9 +47,9 @@ function makePillIcon(
     ? `★ ${cafe.uniqueFriendsCount}`
     : `Wi-Fi ${cafe.wifiRating}`;
 
-  const bg = selected ? "#1c1917" : hasFriends ? "#1f5143" : "#ffffff";
-  const fg = selected || hasFriends ? "#ffffff" : "#1c1917";
-  const border = selected ? "#1c1917" : hasFriends ? "#1f5143" : "#d6d0c8";
+  const bg = selected ? "#2b1f17" : hasFriends ? "#92400e" : "#fffdf9";
+  const fg = selected || hasFriends ? "#fffdf9" : "#2b1f17";
+  const border = selected ? "#2b1f17" : hasFriends ? "#92400e" : "#d8c7b0";
   const scale = selected ? "scale(1.12)" : "scale(1)";
   const shadow = selected
     ? "0 6px 16px rgba(28,25,23,0.28)"
@@ -123,7 +123,7 @@ export function CafeMap({
 
       const friendsLine =
         cafe.uniqueFriendsCount > 0
-          ? `<div style="color:#1f5143;font-weight:600;margin-top:4px;font-size:11px;">★ ${cafe.uniqueFriendsCount} friend ${
+          ? `<div style="color:#92400e;font-weight:600;margin-top:4px;font-size:11px;">★ ${cafe.uniqueFriendsCount} friend ${
               cafe.uniqueFriendsCount === 1 ? "pick" : "picks"
             }</div>`
           : "";
@@ -177,7 +177,7 @@ export function CafeMap({
           <span className="h-2.5 w-2.5 rounded-full border border-border bg-surface" /> Match
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#1c1917]" /> Selected
+          <span className="h-2.5 w-2.5 rounded-full bg-[#2b1f17]" /> Selected
         </span>
       </div>
     </div>

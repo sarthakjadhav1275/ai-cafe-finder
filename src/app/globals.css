@@ -4,37 +4,39 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-muted: #f7f5f2;
-  --fg: #1c1917;
-  --fg-muted: #6b6560;
-  --border: #e6e1da;
-  --accent: #1f5143;
-  --accent-hover: #173e33;
-  --accent-fg: #ffffff;
-  --accent-soft: #eaf2ef;
-  --amber: #9a5b13;
-  --amber-soft: #fef6e7;
-  --amber-border: #edd3a0;
+  /* Warm Linen Beige + Roasted Caramel / Espresso palette (zero green) */
+  --bg: #faf5ee;
+  --surface: #fffdf9;
+  --surface-muted: #f1e8da;
+  --fg: #2b1f17;
+  --fg-muted: #6e5d4f;
+  --border: #e2d5c3;
+  --accent: #92400e;
+  --accent-hover: #71350f;
+  --accent-fg: #fffdf9;
+  --accent-soft: #f4e6d4;
+  --amber: #8a4b0f;
+  --amber-soft: #fdf2e3;
+  --amber-border: #e6c69e;
   --danger: #b4233c;
   --danger-soft: #fef1f3;
 }
 
 .dark {
-  --bg: #141210;
-  --surface: #1d1a17;
-  --surface-muted: #26221e;
-  --fg: #f3efe9;
-  --fg-muted: #a8a095;
-  --border: #332e29;
-  --accent: #3d8b74;
-  --accent-hover: #4ba187;
-  --accent-fg: #0c1411;
-  --accent-soft: #1b2f29;
-  --amber: #e2a452;
-  --amber-soft: #2b2114;
-  --amber-border: #594122;
+  /* Warm dark espresso & toasted walnut */
+  --bg: #181310;
+  --surface: #221b16;
+  --surface-muted: #2d241e;
+  --fg: #f5ece2;
+  --fg-muted: #b9a898;
+  --border: #3d3128;
+  --accent: #d4915a;
+  --accent-hover: #e0a370;
+  --accent-fg: #1a120c;
+  --accent-soft: #33251b;
+  --amber: #e6ad63;
+  --amber-soft: #2e2115;
+  --amber-border: #5c4228;
   --danger: #f07b8f;
   --danger-soft: #2e1b1f;
 }
@@ -86,13 +88,28 @@ body {
   z-index: 1;
 }
 
-/* Gently warm OSM tiles to harmonize with Roastline's airy white/sage palette */
+/* Gently warm OSM tiles to harmonize with Roastline's linen beige & caramel palette */
 .leaflet-tile-pane {
-  filter: sepia(0.08) saturate(0.82) contrast(0.97) brightness(1.02);
+  filter: sepia(0.2) saturate(0.72) contrast(0.96) brightness(1.02);
 }
 
 .dark .leaflet-tile-pane {
-  filter: invert(0.92) hue-rotate(180deg) saturate(0.65) brightness(0.9);
+  filter: invert(0.92) sepia(0.22) hue-rotate(175deg) saturate(0.6) brightness(0.9);
+}
+
+/* Accessibility: crisp keyboard focus rings & reduced motion support */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 .leaflet-popup-content-wrapper {

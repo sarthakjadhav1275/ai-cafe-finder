@@ -654,7 +654,7 @@ export function DiscoverClient() {
                       setOnlyFriends(next);
                       void runSearch({ overrideFriends: next });
                     }}
-                    className="h-4 w-4 accent-[#1f5143]"
+                    className="h-4 w-4 accent-[#92400e]"
                   />
                 </label>
 
@@ -673,7 +673,7 @@ export function DiscoverClient() {
                       setStrictSeating(next);
                       void runSearch({ overrideStrict: next });
                     }}
-                    className="h-4 w-4 accent-[#1f5143]"
+                    className="h-4 w-4 accent-[#92400e]"
                   />
                 </label>
               </div>
